@@ -1449,7 +1449,8 @@ a.post:hover h3{color:var(--arancio)}
       if (!f.privacy.checked) return dici('Per inviare il messaggio serve il consenso al trattamento dei dati.', true);
       var bott = form.querySelector('[type=submit]'); bott.disabled = true;
       dici('Invio in corso\u2026');
-      fetch(form.getAttribute('action'), { method:'POST', body:new URLSearchParams(new FormData(form)) })
+      var dati = new URLSearchParams(new FormData(form)); dati.set('dt', String(Date.now() - Number(form.elements.t.value || 0)));
+      fetch(form.getAttribute('action'), { method:'POST', body:dati })
         .then(function(r){ return r.json(); })
         .then(function(d){
           if (d && d.ok) { form.reset(); form.elements.t.value = Date.now(); dici('Grazie, il messaggio è stato inviato. Ti risponderemo al più presto.'); }
